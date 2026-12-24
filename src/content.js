@@ -5,7 +5,7 @@ export const profile = {
   github: 'https://github.com/Aashu-1911',
   linkedin: 'https://www.linkedin.com/in/ashish-biradar-8390b6354/',
   resume:
-    'https://drive.google.com/file/d/1tGgFsFjWssDdHaMGMqIMaByE6dOWLLEb/view?usp=drive_link',
+    'https://drive.google.com/file/d/19Tx1oT6NZQ5pdHrbWpSDLFfFR7jhH3p7/view?usp=sharing',
   availability: 'Open to work',
   portrait: './images/ashish.webp',
 }
@@ -15,14 +15,30 @@ export const experience = {
   role: 'Full Stack Developer Intern',
   dates: 'Sep 2026 – Present',
   location: 'Pune, India · Hybrid',
-  summary:
-    'I work on Divine Aura, a perfume storefront and its admin dashboard.',
-  points: [
-    'Built product uploads and collections so admins can group fragrances by category and theme.',
-    'Separated customer and admin access using role checks and JWTs in HttpOnly cookies.',
-    'Deployed the app on a Linux VPS with Nginx and HTTPS. Nginx serves uploaded images directly from disk.',
+  certificate:
+    'https://drive.google.com/file/d/1FgNLR3FDtXrXg1OPeyhuxx5WL6-lwVNA/view?usp=sharing',
+  items: [
+    {
+      title: 'Divine Aura',
+      description:
+        'Built the storefront and admin dashboard. Deployed on a Linux VPS.',
+      image: './images/divine-aura.webp',
+      live: 'https://divine-aura.street-up.in/',
+    },
+    {
+      title: 'Veer Furniture Mall',
+      description:
+        'Built a digital showroom with product galleries and WhatsApp enquiries.',
+      image: './images/veer-furniture.jpg',
+      live: 'https://veerfuniturestudio-lohegaon.street-up.in/',
+      repo: '',
+    },
+    {
+      title: 'Product testing',
+      description: 'Tested two existing Street Up products.',
+      icon: 'testing',
+    },
   ],
-  tools: ['React', 'TypeScript', 'Express', 'MongoDB', 'Nginx'],
 }
 
 // Each item has its own expandable detail view. Provide an optional demo URL when available.

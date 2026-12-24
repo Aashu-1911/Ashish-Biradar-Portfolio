@@ -38,7 +38,7 @@ The first two project entries use custom illustrations. Leave their IDs as speec
 
 ## Build and deploy
 
-Run npm run build to regenerate dist, then npm run preview to serve the production build locally. Run npm run offline to rebuild and regenerate Preview.html after changes. The offline helper targets this app's single JS and CSS bundles and two image files. Update scripts/offline.cjs if adding more assets.
+Run npm run build to regenerate dist, then npm run preview to serve the production build locally. Run npm run offline to rebuild and regenerate Preview.html after changes. The offline helper targets this app's single JS and CSS bundles and three image files. Update scripts/offline.cjs if adding more assets.
 
 For Vercel, import the project directory with package.json, select the Vite preset, build with npm run build and publish dist. For a static host, serve the contents of dist. The ZIP includes a ready-built dist for convenience. Keep the source files in version control. The generated snapshot, dependencies and dist are ignored by Git.
 

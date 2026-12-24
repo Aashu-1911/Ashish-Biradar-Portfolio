@@ -4,7 +4,8 @@ import {
   ArrowUpRight,
   ArrowDown,
   ArrowUp,
-  ArrowRight,
+  ClipboardCheck,
+  Github,
   Moon,
   Sun,
   Menu,
@@ -15,7 +16,7 @@ import {
   Minus,
 } from 'lucide-react'
 import { profile, experience, achievements, projects, skills } from './content'
-import { Storefront, Waves, ProjectArt, Trophy } from './Art'
+import { Waves, ProjectArt, Trophy } from './Art'
 import './style.css'
 
 const nav = [
@@ -211,29 +212,90 @@ function Experience() {
   const job = experience
   return (
     <section id="experience" className="section">
-      <h2 data-reveal="">
-        Experience<span>.</span>
-      </h2>
-      <div className="job">
-        <div data-reveal="">
+      <div className="exp-head" data-reveal="">
+        <h2>
+          Experience<span>.</span>
+        </h2>
+      </div>
+      <div className="exp-grid">
+        <div className="exp-role" data-reveal="">
           <h3>{job.company}</h3>
-          <h4>{job.role}</h4>
+          <p className="exp-role-title">{job.role}</p>
           <p className="meta">
-            {job.dates} &nbsp;·&nbsp; {job.location}
+            <span className="meta-date">{job.dates}</span>
+            <span className="meta-sep" aria-hidden="true">
+              {' '}
+              ·{' '}
+            </span>
+            <span>{job.location}</span>
           </p>
-          <p>{job.summary}</p>
-          <ul>
-            {job.points.map((text, i) => (
-              <li key={text} style={{ '--d': (i + 1) * 70 + 'ms' }}>
-                <ArrowRight />
-                {text}
-              </li>
-            ))}
-          </ul>
-          <div className="tools">{job.tools.join('   /   ')}</div>
+          <a
+            className="cert-btn"
+            href={job.certificate || ''}
+            target={job.certificate ? '_blank' : undefined}
+            rel={job.certificate ? 'noreferrer' : undefined}
+            aria-disabled={!job.certificate || undefined}
+            onClick={(e) => {
+              if (!job.certificate) e.preventDefault()
+            }}
+          >
+            View certificate <ArrowUpRight />
+          </a>
         </div>
-        <div data-reveal="" style={{ '--d': '120ms' }}>
-          <Storefront />
+        <div className="exp-list">
+          {job.items.map((item, i) => (
+            <div
+              className="exp-item"
+              key={item.title}
+              data-reveal=""
+              style={{ '--d': i * 80 + 'ms' }}
+            >
+              {item.image ? (
+                <img
+                  className="exp-thumb"
+                  src={item.image}
+                  alt={item.title}
+                  width="128"
+                  height="128"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="exp-thumb exp-icon" aria-hidden="true">
+                  <ClipboardCheck />
+                </div>
+              )}
+              <div className="exp-info">
+                <h4>{item.title}</h4>
+                <p>{item.description}</p>
+              </div>
+              {(item.live || item.repo) && (
+                <div className="exp-links">
+                  {item.live && (
+                    <Link className="exp-link" href={item.live}>
+                      Live site
+                    </Link>
+                  )}
+                  {item.live && item.repo && (
+                    <span className="exp-div" aria-hidden="true" />
+                  )}
+                  {item.repo && (
+                    <a
+                      className="exp-gh"
+                      href={item.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={item.title + ' GitHub repository'}
+                    >
+                      <Github />
+                      <span className="exp-gh-text">
+                        GitHub <ArrowUpRight />
+                      </span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </section>

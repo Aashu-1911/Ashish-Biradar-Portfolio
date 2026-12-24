@@ -4,7 +4,6 @@ import {
   Play,
   Github,
   WifiOff,
-  ShoppingBag,
 } from 'lucide-react'
 
 export function Waves() {
@@ -38,47 +37,6 @@ export function Waves() {
         />
       ))}
     </svg>
-  )
-}
-
-export function Storefront() {
-  return (
-    <div
-      className="store"
-      role="img"
-      aria-label="Illustrative Divine Aura storefront design"
-    >
-      <div className="window">
-        <div className="bar">
-          <i />
-          <i />
-          <i />
-          <span>Divine Aura</span>
-        </div>
-        <div className="shopnav">
-          Divine Aura <small>Shop　　　 Collections　　　 About</small>
-          <ShoppingBag />
-        </div>
-        <div className="shop">
-          <div>
-            <small>EAU DE PARFUM</small>
-            <strong>
-              Divine
-              <br />
-              Aura
-            </strong>
-            <em>The signature collection</em>
-          </div>
-          <img
-            src="./images/divine-aura.webp"
-            width="1254"
-            height="1254"
-            loading="lazy"
-            alt=""
-          />
-        </div>
-      </div>
-    </div>
   )
 }
 
