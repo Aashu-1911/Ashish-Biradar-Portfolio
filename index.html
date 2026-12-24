@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Ashish Biradar, full-stack developer in Pune. Explore my work at Street Up, full-stack web projects, offline Android audio and open-source contributions."
+    />
+    <meta property="og:title" content="Ashish Biradar — Full-stack developer" />
+    <meta
+      property="og:description"
+      content="Full-stack web development, developer tools and offline speech apps from Pune, India."
+    />
+    <meta property="og:type" content="website" />
+    <title>Ashish Biradar — Full-stack developer</title>
+    <link rel="icon" href="./ab.svg" type="image/svg+xml" />
+    <script>
+      const preferred = matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+      let saved
+      try {
+        saved = localStorage.getItem('ashish-theme')
+      } catch {}
+      document.documentElement.dataset.theme = ['light', 'dark'].includes(saved)
+        ? saved
+        : preferred
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript
+      >Please enable JavaScript to view this portfolio. Contact
+      ashishbiradar.1911@gmail.com.</noscript
+    >
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
